@@ -1,0 +1,19 @@
+# Core Deep Learning & Audio Signal Processing
+torch>=2.1.0
+torchaudio>=2.1.0
+numpy>=1.24.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+pyyaml>=6.0
+
+# Web System Frontend & REST API Backend
+fastapi>=0.104.0
+uvicorn>=0.24.0
+httpx>=0.25.0
+
+# Paper Objective Evaluation & Differentiable Perceptual Metrics (Install on Huawei Cloud Linux GPU)
+pystoi>=0.4.1
+pesq>=0.0.4
+torch-pesq>=0.1.2
+musdb>=0.4.0
+stempeg>=0.2.3

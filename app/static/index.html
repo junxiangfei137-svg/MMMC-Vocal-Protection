@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Music My Choice — 歌声抗克隆主动防御系统</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">MMMC</div>
+      <div>
+        <div class="badge-row">
+          <span class="tag-pill">NeurIPS 2025 AI for Music</span>
+          <span class="tag-pill accent">课程大作业 A068 · 音频主动防御</span>
+        </div>
+        <h1>My Music My Choice — 歌声抗克隆主动防御工作台</h1>
+      </div>
+    </div>
+    <div class="status-box" id="engineStatus">
+      <span class="dot"></span>
+      <span id="statusText">正在连接推理引擎...</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Configuration Sidebar -->
+    <aside class="control-panel card">
+      <h2>1. 音频输入与曲风选择</h2>
+      <div class="field-group">
+        <label>输入源模式</label>
+        <div class="seg-tabs" id="sourceTabs">
+          <button type="button" class="seg-btn active" data-source="preset">内置多轨测试曲</button>
+          <button type="button" class="seg-btn" data-source="upload">本地音频上传</button>
+        </div>
+      </div>
+
+      <div id="presetBox" class="field-group">
+        <label for="presetSelect">选择测试曲风（含独立干声与伴奏轨）</label>
+        <select id="presetSelect">
+          <option value="pop">流行女声乐段 (Pop Vocal + Backing)</option>
+          <option value="rock">摇滚高张力主唱 (Rock Vocal + Backing)</option>
+          <option value="ballad">抒情慢歌颤音 (Ballad Vocal + Backing)</option>
+        </select>
+      </div>
+
+      <div id="uploadBox" class="field-group hidden">
+        <label>上传干声或完整歌曲 (.wav / .mp3 / .flac / .m4a)</label>
+        <label class="dropzone" for="audioFileInput">
+          <input type="file" id="audioFileInput" accept="audio/*" />
+          <span id="fileNameLabel">点击或拖拽音频文件到此处（自动对齐 16kHz）</span>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <label for="inputFormSelect">保护输出形态（对齐论文 Table 1）</label>
+        <select id="inputFormSelect">
+          <option value="vocal">纯人声干声评测 (Isolated Vocals)</option>
+          <option value="full_song">完整混音歌曲重构 (Reconstructed Full Song)</option>
+        </select>
+      </div>
+
+      <hr class="divider" />
+
+      <h2>2. 主动防御引擎与信道实验</h2>
+      <div class="field-group">
+        <label for="defenseModeSelect">防御模型版本</label>
+        <select id="defenseModeSelect">
+          <option value="standard">MMMC 原论文标准版 (Wave-U-Net 4-Loss)</option>
+          <option value="robust" selected>Robust-MMMC 信道鲁棒增强版 (+15分改进)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <div class="slider-header">
+          <label for="strengthSlider">对抗微扰强度系数 (λ)</label>
+          <span id="strengthVal" class="mono-val">1.00×</span>
+        </div>
+        <input type="range" id="strengthSlider" min="0.4" max="2.0" step="0.05" value="1.0" />
+        <div class="hint-row"><span>更纯净听感</span><span>更强克隆破坏</span></div>
+      </div>
+
+      <div class="field-group">
+        <label for="channelAttackSelect">模拟真实平台传播/盗版前处理（加分项）</label>
+        <select id="channelAttackSelect">
+          <option value="none">无损直连（论文理想假设）</option>
+          <option value="mp3_128k">流媒体 MP3 128kbps 有损压缩</option>
+          <option value="mp3_64k">短视频平台 64kbps 低码率二次转码</option>
+          <option value="resample">跨采样率重采样失真 (16k↔8.8k)</option>
+          <option value="vocal_sep">伴奏混音 + 盗版者人声分离净化 (UVR模拟)</option>
+        </select>
+      </div>
+
+      <button id="runBtn" class="primary-btn" type="button">
+        执行主动防御与 VC 克隆攻防验证
+      </button>
+
+      <a id="downloadProtectedBtn" class="secondary-btn disabled" href="#" download="mmmc_protected.wav">
+        下载受保护音频 (v+.wav)
+      </a>
+    </aside>
+
+    <!-- Right Analytics & Audio Comparison Area -->
+    <section class="results-area">
+      <!-- Quantitative Metrics Banner -->
+      <div class="metrics-grid">
+        <div class="metric-panel card">
+          <div class="panel-head">
+            <h3>原唱听感保真度 (v vs. v+) <span class="badge-up">越高越好 ↑</span></h3>
+            <span id="latencyBadge" class="meta-tag">耗时: -- ms</span>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><span class="kpi-label">STOI (可懂度)</span><strong id="p_stoi">--</strong></div>
+            <div class="kpi"><span class="kpi-label">PESQ (感知音质)</span><strong id="p_pesq">--</strong></div>
+            <div class="kpi"><span class="kpi-label">SI-SDR (dB)</span><strong id="p_sisdr">--</strong></div>
+            <div class="kpi"><span class="kpi-label">MOS (自然度)</span><strong id="p_mos">--</strong></div>
+          </div>
+        </div>
+
+        <div class="metric-panel card danger-border">
+          <div class="panel-head">
+            <h3>AI 克隆输出损毁度 (v' vs. v-) <span class="badge-down">越低防御越强 ↓</span></h3>
+            <span id="defenseVerdict" class="meta-tag">等待运行</span>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><span class="kpi-label">克隆 STOI</span><strong id="d_stoi">--</strong></div>
+            <div class="kpi"><span class="kpi-label">克隆 PESQ</span><strong id="d_pesq">--</strong></div>
+            <div class="kpi"><span class="kpi-label">克隆 SI-SDR</span><strong id="d_sisdr">--</strong></div>
+            <div class="kpi"><span class="kpi-label">克隆 MOS</span><strong id="d_mos">--</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Way Audio Matrix -->
+      <div class="card audio-matrix-card">
+        <div class="panel-head">
+          <h3>论文四元组 (v, v+, v', v-) 同步试听矩阵</h3>
+          <span class="sub-note">请重点对比：①与②几乎无听感差异；③清晰盗用音色，而④发生明显失真破音</span>
+        </div>
+        <div class="audio-grid">
+          <div class="audio-box clean">
+            <div class="audio-title">① 原始输入音频 <code>v</code></div>
+            <p class="audio-desc">未添加任何对抗保护的原始歌手干声/歌曲</p>
+            <audio id="aud_v" controls preload="none"></audio>
+          </div>
+          <div class="audio-box protected">
+            <div class="audio-title">② MMMC 受保护音频 <code>v+</code></div>
+            <p class="audio-desc">注入时域微扰后可公开发布的安全音频</p>
+            <audio id="aud_vp" controls preload="none"></audio>
+          </div>
+          <div class="audio-box warn">
+            <div class="audio-title">③ 未保护被克隆输出 <code>v' = X(S, v)</code></div>
+            <p class="audio-desc">无防御情况下 AI 顺利窃取音色完成翻唱</p>
+            <audio id="aud_vprime" controls preload="none"></audio>
+          </div>
+          <div class="audio-box broken">
+            <div class="audio-title">④ 受保护后克隆崩坏输出 <code>v- = X(S, v+)</code></div>
+            <p class="audio-desc">防御生效：克隆模型出现谐波撕裂与语义损毁</p>
+            <audio id="aud_vminus" controls preload="none"></audio>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spectrogram & PSD Mechanism Visualization -->
+      <div class="card plot-card">
+        <div class="panel-head">
+          <div class="seg-tabs" id="plotTabs">
+            <button type="button" class="seg-btn active" data-plot="quad">论文 Figure 2 四联时频谱与残差</button>
+            <button type="button" class="seg-btn" data-plot="psd">加分项机理：对抗微扰功率谱密度 (PSD)</button>
+          </div>
+        </div>
+        <div class="plot-stage">
+          <div id="plotPlaceholder" class="placeholder-msg">
+            点击左侧「执行主动防御与 VC 克隆攻防验证」生成实时频谱对比与客观评测报告
+          </div>
+          <img id="specImage" class="plot-img hidden" alt="Spectrogram Visualization" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

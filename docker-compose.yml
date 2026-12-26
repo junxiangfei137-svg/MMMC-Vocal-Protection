@@ -1,0 +1,13 @@
+services:
+  mmmc-web:
+    build: .
+    container_name: mmmc-defense-studio
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./checkpoints:/workspace/checkpoints
+      - ./outputs:/workspace/outputs
+      - ./data:/workspace/data
+    environment:
+      - HF_ENDPOINT=https://hf-mirror.com
+    restart: unless-stopped

@@ -1,0 +1,29 @@
+# Default Hyperparameters for My Music My Choice (MMMC) & Robust-MMMC
+project:
+  id: "A068"
+  title: "My Music My Choice: Adversarial Protection Against Vocal Cloning in Songs"
+  sample_rate: 16000
+  segment_samples: 32768   # 2.048s @ 16kHz (exact multiple of 2^12 = 4096)
+
+architecture:
+  num_levels: 12           # Paper Section 3.1: M = 12 down/upsampling blocks
+  down_kernel_size: 15     # Paper Section 3.1: 1D conv kernel size K = 15
+  up_kernel_size: 5
+  base_channels: 16
+  max_channels: 256
+  eps_max: 0.05
+
+loss_weights:              # Paper Section 3.3 multi-objective weights
+  alpha_r: 0.29            # Waveform MSE reconstruction loss
+  alpha_p: 0.29            # Corrected normalized PESQ perceptual loss
+  alpha_d: 0.02            # Inverted log-MSE distortion loss
+  alpha_o: 0.65            # Corrected NORESQA/SQUIM MOS degradation loss
+  alpha_feat_robust: 0.35  # Bonus (+15 pts): Content latent repulsion loss
+
+training:
+  epochs: 20
+  optimizer: "adam"
+  learning_rate: 0.001     # Paper Section 3.3 single-GPU RVC setup: (BS=16, LR=0.001)
+  batch_size: 8
+  grad_accum_steps: 2      # Effective batch size = 16
+  mixed_precision: true

@@ -1,0 +1,82 @@
+[
+  {
+    "variant": "Row1_Lr_Ld",
+    "terms": "Lr,Ld",
+    "v_vs_v_plus": {
+      "STOI": 1.0,
+      "PESQ": 3.823,
+      "SI-SDR": 22.912,
+      "MOS": 4.642
+    },
+    "v_prime_vs_v_minus": {
+      "STOI": 0.215,
+      "PESQ": 1.165,
+      "SI-SDR": -36.51,
+      "MOS": 2.912
+    }
+  },
+  {
+    "variant": "Row2_Ld_Lp",
+    "terms": "Ld,Lp",
+    "v_vs_v_plus": {
+      "STOI": 1.0,
+      "PESQ": 3.865,
+      "SI-SDR": 23.305,
+      "MOS": 4.651
+    },
+    "v_prime_vs_v_minus": {
+      "STOI": 0.218,
+      "PESQ": 1.166,
+      "SI-SDR": -31.6,
+      "MOS": 2.923
+    }
+  },
+  {
+    "variant": "Row3_Lr_Ld_Lp",
+    "terms": "Lr,Ld,Lp",
+    "v_vs_v_plus": {
+      "STOI": 1.0,
+      "PESQ": 3.863,
+      "SI-SDR": 23.28,
+      "MOS": 4.651
+    },
+    "v_prime_vs_v_minus": {
+      "STOI": 0.218,
+      "PESQ": 1.165,
+      "SI-SDR": -31.82,
+      "MOS": 2.922
+    }
+  },
+  {
+    "variant": "Row4_Lr_Ld_Lo",
+    "terms": "Lr,Ld,Lo",
+    "v_vs_v_plus": {
+      "STOI": 1.0,
+      "PESQ": 3.816,
+      "SI-SDR": 22.842,
+      "MOS": 4.64
+    },
+    "v_prime_vs_v_minus": {
+      "STOI": 0.214,
+      "PESQ": 1.165,
+      "SI-SDR": -38.027,
+      "MOS": 2.911
+    }
+  },
+  {
+    "variant": "Row5_Full_MMMC",
+    "terms": "Lr,Ld,Lp,Lo",
+    "v_vs_v_plus": {
+      "STOI": 1.0,
+      "PESQ": 3.855,
+      "SI-SDR": 23.206,
+      "MOS": 4.649
+    },
+    "v_prime_vs_v_minus": {
+      "STOI": 0.217,
+      "PESQ": 1.165,
+      "SI-SDR": -32.531,
+      "MOS": 2.92
+    }
+  }
+]

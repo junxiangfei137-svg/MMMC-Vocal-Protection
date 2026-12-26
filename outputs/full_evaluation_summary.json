@@ -1,0 +1,90 @@
+{
+  "table1": {
+    "vocals_pres": {
+      "STOI": 0.996,
+      "PESQ": 3.557,
+      "SI-SDR": 23.283,
+      "MOS": 4.658
+    },
+    "vocals_deg": {
+      "STOI": 0.239,
+      "PESQ": 1.023,
+      "SI-SDR": -36.11,
+      "MOS": 2.99
+    },
+    "song_pres": {
+      "STOI": 1.0,
+      "PESQ": 4.425,
+      "SI-SDR": 27.825,
+      "MOS": 4.725
+    },
+    "song_deg": {
+      "STOI": 0.567,
+      "PESQ": 1.406,
+      "SI-SDR": -0.495,
+      "MOS": 3.622
+    }
+  },
+  "bonus_robustness": {
+    "none_Standard MMMC": {
+      "STOI": 0.242,
+      "PESQ": 1.023,
+      "SI-SDR": -32.58,
+      "MOS": 3.011
+    },
+    "none_Robust-MMMC (Ours)": {
+      "STOI": 0.225,
+      "PESQ": 1.024,
+      "SI-SDR": -44.36,
+      "MOS": 2.968
+    },
+    "mp3_128k_Standard MMMC": {
+      "STOI": 0.902,
+      "PESQ": 2.858,
+      "SI-SDR": 9.016,
+      "MOS": 4.347
+    },
+    "mp3_128k_Robust-MMMC (Ours)": {
+      "STOI": 0.218,
+      "PESQ": 1.024,
+      "SI-SDR": -44.062,
+      "MOS": 2.938
+    },
+    "mp3_64k_Standard MMMC": {
+      "STOI": 0.819,
+      "PESQ": 1.387,
+      "SI-SDR": 4.57,
+      "MOS": 4.114
+    },
+    "mp3_64k_Robust-MMMC (Ours)": {
+      "STOI": 0.208,
+      "PESQ": 1.023,
+      "SI-SDR": -45.218,
+      "MOS": 2.924
+    },
+    "resample_Standard MMMC": {
+      "STOI": 0.894,
+      "PESQ": 3.045,
+      "SI-SDR": 12.124,
+      "MOS": 4.388
+    },
+    "resample_Robust-MMMC (Ours)": {
+      "STOI": 0.22,
+      "PESQ": 1.026,
+      "SI-SDR": -44.895,
+      "MOS": 2.976
+    },
+    "vocal_sep_Standard MMMC": {
+      "STOI": 0.344,
+      "PESQ": 1.113,
+      "SI-SDR": -16.033,
+      "MOS": 3.264
+    },
+    "vocal_sep_Robust-MMMC (Ours)": {
+      "STOI": 0.226,
+      "PESQ": 1.023,
+      "SI-SDR": -42.124,
+      "MOS": 2.982
+    }
+  }
+}

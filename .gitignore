@@ -1,0 +1,23 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Runtime web session audio & temporary files
+outputs/web_sessions/
+server.log
+*.tmp
+
+# Large raw datasets & large model weights (upload weights to Baidu Netdisk per course rules)
+data/musdb18_hq/
+data/musdb18_demo/
+checkpoints/*.pt
+weights/*.pth
+weights/*.pt
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
